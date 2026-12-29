@@ -1,0 +1,170 @@
+2026-12-28 22:22:13 [scrapy.utils.log] INFO: Scrapy 2.14.2 started (bot: gazette)
+2026-12-28 22:22:13 [scrapy.utils.log] INFO: Versions:
+{'lxml': '6.1.1',
+ 'libxml2': '2.11.9',
+ 'cssselect': '1.4.0',
+ 'parsel': '1.11.0',
+ 'w3lib': '2.4.1',
+ 'Twisted': '25.5.0',
+ 'Python': '3.13.13 (main, Apr 14 2026, 14:30:19) [MSC v.1944 64 bit (AMD64)]',
+ 'pyOpenSSL': '26.3.0 (OpenSSL 4.0.1 9 Jun 2026)',
+ 'cryptography': '49.0.0',
+ 'Platform': 'Windows-11-10.0.26300-SP0'}
+2026-12-28 22:22:13 [scrapy.crawler] DEBUG: Using AsyncCrawlerProcess
+2026-12-28 22:22:13 [asyncio] DEBUG: Using selector: SelectSelector
+2026-12-28 22:22:13 [es_associacao_municipios] INFO: Collecting data from 2026-12-28 to 2026-12-28.
+2026-12-28 22:22:13 [scrapy.addons] INFO: Enabled addons:
+[]
+2026-12-28 22:22:13 [scrapy.utils.log] DEBUG: Using reactor: twisted.internet.asyncioreactor.AsyncioSelectorReactor
+2026-12-28 22:22:13 [scrapy.utils.log] DEBUG: Using asyncio event loop: asyncio.windows_events._WindowsSelectorEventLoop
+2026-12-28 22:22:13 [scrapy.extensions.telnet] INFO: Telnet Password: ***
+2026-12-28 22:22:14 [scrapy.middleware] WARNING: Disabled gazette.extensions.StatsPersist: QUERIDODIARIO_API_URL is not set. StatsPersist disabled.
+2026-12-28 22:22:14 [scrapy.middleware] INFO: Enabled extensions:
+['scrapy.extensions.corestats.CoreStats',
+ 'scrapy.extensions.logcount.LogCount',
+ 'scrapy.extensions.telnet.TelnetConsole',
+ 'scrapy.extensions.feedexport.FeedExporter',
+ 'scrapy.extensions.logstats.LogStats',
+ 'spidermon.contrib.scrapy.extensions.Spidermon']
+2026-12-28 22:22:14 [scrapy.crawler] INFO: Overridden settings:
+{'BOT_NAME': 'gazette',
+ 'COMMANDS_MODULE': 'gazette.commands',
+ 'DOWNLOAD_TIMEOUT': 360,
+ 'FILES_STORE_S3_ACL': '',
+ 'LOG_FILE': '<local>',
+ 'NEWSPIDER_MODULE': 'gazette.spiders',
+ 'SPIDER_MODULES': ['gazette.spiders'],
+ 'TEMPLATES_DIR': 'templates',
+ 'USER_AGENT': 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:108.0) '
+               'Gecko/20100101 Firefox/108.0'}
+2026-12-28 22:22:15 [scrapy.middleware] INFO: Enabled downloader middlewares:
+['scrapy.downloadermiddlewares.offsite.OffsiteMiddleware',
+ 'scrapy.downloadermiddlewares.httpauth.HttpAuthMiddleware',
+ 'scrapy.downloadermiddlewares.downloadtimeout.DownloadTimeoutMiddleware',
+ 'scrapy.downloadermiddlewares.defaultheaders.DefaultHeadersMiddleware',
+ 'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware',
+ 'scrapy.downloadermiddlewares.retry.RetryMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.MetaRefreshMiddleware',
+ 'gazette.middlewares.GazetteDownloaderMiddleware',
+ 'scrapy.downloadermiddlewares.httpcompression.HttpCompressionMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.RedirectMiddleware',
+ 'gazette.middlewares.ZyteSmartProxyMiddleware',
+ 'scrapy.downloadermiddlewares.cookies.CookiesMiddleware',
+ 'scrapy.downloadermiddlewares.httpproxy.HttpProxyMiddleware',
+ 'scrapy.downloadermiddlewares.stats.DownloaderStats']
+2026-12-28 22:22:15 [py.warnings] WARNING: <local>:44: ScrapyDeprecationWarning: GazetteDownloaderMiddleware.process_request() requires a spider argument, this is deprecated and the argument will not be passed in future Scrapy versions. If you need to access the spider instance you can save the crawler instance passed to from_crawler() and use its spider attribute.
+  self._check_mw_method_spider_arg(mw.process_request)
+
+2026-12-28 22:22:15 [py.warnings] WARNING: <local>:47: ScrapyDeprecationWarning: GazetteDownloaderMiddleware.process_response() requires a spider argument, this is deprecated and the argument will not be passed in future Scrapy versions. If you need to access the spider instance you can save the crawler instance passed to from_crawler() and use its spider attribute.
+  self._check_mw_method_spider_arg(mw.process_response)
+
+2026-12-28 22:22:15 [py.warnings] WARNING: <local>:50: ScrapyDeprecationWarning: GazetteDownloaderMiddleware.process_exception() requires a spider argument, this is deprecated and the argument will not be passed in future Scrapy versions. If you need to access the spider instance you can save the crawler instance passed to from_crawler() and use its spider attribute.
+  self._check_mw_method_spider_arg(mw.process_exception)
+
+2026-12-28 22:22:15 [scrapy.middleware] INFO: Enabled spider middlewares:
+['scrapy.spidermiddlewares.start.StartSpiderMiddleware',
+ 'scrapy.spidermiddlewares.httperror.HttpErrorMiddleware',
+ 'scrapy.spidermiddlewares.referer.RefererMiddleware',
+ 'scrapy.spidermiddlewares.urllength.UrlLengthMiddleware',
+ 'scrapy.spidermiddlewares.depth.DepthMiddleware']
+2026-12-28 22:22:16 [scrapy.middleware] INFO: Enabled item pipelines:
+['gazette.pipelines.GazetteDateFilteringPipeline',
+ 'gazette.pipelines.DefaultValuesPipeline',
+ 'gazette.pipelines.QueridoDiarioFilesPipeline',
+ 'spidermon.contrib.scrapy.pipelines.ItemValidationPipeline',
+ 'gazette.pipelines.ApiPipeline',
+ 'gazette.pipelines.SQLDatabasePipeline']
+2026-12-28 22:22:16 [scrapy.core.engine] INFO: Spider opened
+2026-12-28 22:22:16 [gazette.database.models] INFO: Populating 'querido_diario_spider' table - Please wait!
+2026-12-28 22:22:17 [gazette.database.models] INFO: Populating 'querido_diario_spider' table - Done!
+2026-12-28 22:22:17 [scrapy.extensions.logstats] INFO: Crawled 0 pages (at 0 pages/min), scraped 0 items (at 0 items/min)
+2026-12-28 22:22:17 [es_associacao_municipios] INFO: Spider opened: es_associacao_municipios
+2026-12-28 22:22:17 [scrapy.extensions.telnet] INFO: Telnet console listening on 127.0.0.1:6023
+2026-12-28 22:22:17 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://ioes.dio.es.gov.br/apifront/portal/edicoes/edicoes_from_data/2026-12-28.json?subtheme=dom> (referer: None)
+2026-12-28 22:22:18 [scrapy.core.downloader.handlers.http11] WARNING: Expected response size (40063898) larger than download warn size (33554432) in request <GET https://ioes.dio.es.gov.br/portal/edicoes/download/11769>.
+2026-12-28 22:22:20 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://ioes.dio.es.gov.br/portal/edicoes/download/11773> (referer: None)
+2026-12-28 22:22:20 [scrapy.pipelines.files] DEBUG: File (downloaded): Downloaded file from <GET https://ioes.dio.es.gov.br/portal/edicoes/download/11773> referred in <None>
+2026-12-28 22:22:21 [es_associacao_municipios] WARNING: Something wrong has happened when adding the gazette in the database. Date: 2026-12-28. File Checksum: d3d4e4f2892483d07346514969477036. Details: ('(sqlite3.IntegrityError) UNIQUE constraint failed: gazettes.territory_id, gazettes.date, gazettes.file_checksum',)
+2026-12-28 22:22:21 [scrapy.core.scraper] DEBUG: Scraped from <200 https://ioes.dio.es.gov.br/apifront/portal/edicoes/edicoes_from_data/2026-12-28.json?subtheme=dom>
+
+{'date': '2026-12-28',
+ 'edition_number': 3155,
+ 'file_urls': ['https://ioes.dio.es.gov.br/portal/edicoes/download/11773'],
+ 'files': [{'checksum': 'd3d4e4f2892483d07346514969477036',
+            'path': '3200000\\2026-12-28\\4460af380dcd1681d31055e673677fe2d5f92119.pdf',
+            'status': 'downloaded',
+            'url': 'https://ioes.dio.es.gov.br/portal/edicoes/download/11773'}],
+ 'is_extra_edition': True,
+ 'power': 'executive_legislative',
+ 'scraped_at': '2026-12-29T01:22:17.568273Z',
+ 'territory_id': '3200000'}
+2026-12-28 22:22:24 [scrapy.core.downloader.handlers.http11] WARNING: Received more bytes than download warn size (33554432) in request <GET https://ioes.dio.es.gov.br/portal/edicoes/download/11769>.
+2026-12-28 22:22:25 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://ioes.dio.es.gov.br/portal/edicoes/download/11769> (referer: None)
+2026-12-28 22:22:25 [scrapy.pipelines.files] DEBUG: File (downloaded): Downloaded file from <GET https://ioes.dio.es.gov.br/portal/edicoes/download/11769> referred in <None>
+2026-12-28 22:22:26 [es_associacao_municipios] WARNING: Something wrong has happened when adding the gazette in the database. Date: 2026-12-28. File Checksum: 154ed489a12b926e0668b1950dce5897. Details: ('(sqlite3.IntegrityError) UNIQUE constraint failed: gazettes.territory_id, gazettes.date, gazettes.file_checksum',)
+2026-12-28 22:22:26 [scrapy.core.scraper] DEBUG: Scraped from <200 https://ioes.dio.es.gov.br/apifront/portal/edicoes/edicoes_from_data/2026-12-28.json?subtheme=dom>
+
+{'date': '2026-12-28',
+ 'edition_number': 3155,
+ 'file_urls': ['https://ioes.dio.es.gov.br/portal/edicoes/download/11769'],
+ 'files': [{'checksum': '154ed489a12b926e0668b1950dce5897',
+            'path': '3200000\\2026-12-28\\64e79471c8d75ad65d787e7aaa096bdb10289d81.pdf',
+            'status': 'downloaded',
+            'url': 'https://ioes.dio.es.gov.br/portal/edicoes/download/11769'}],
+ 'is_extra_edition': False,
+ 'power': 'executive_legislative',
+ 'scraped_at': '2026-12-29T01:22:17.568845Z',
+ 'territory_id': '3200000'}
+2026-12-28 22:22:26 [scrapy.core.engine] INFO: Closing spider (finished)
+2026-12-28 22:22:26 [es_associacao_municipios] INFO: [Spidermon] ------------------------------ MONITORS ------------------------------
+2026-12-28 22:22:26 [es_associacao_municipios] INFO: [Spidermon] Comparison Between Executions/Days without gazettes... SKIPPED (QUERIDODIARIO_API_URL is not set. Monitor disabled.)
+2026-12-28 22:22:26 [es_associacao_municipios] INFO: [Spidermon] Requests/Items Ratio/Ratio of requests over items scraped count... OK
+2026-12-28 22:22:26 [es_associacao_municipios] INFO: [Spidermon] Error Count Monitor/test_stat_monitor... SKIPPED (Unable to find 'log_count/ERROR' in job stats.)
+2026-12-28 22:22:26 [es_associacao_municipios] INFO: [Spidermon] Finish Reason Monitor/Should have the expected finished reason(s)... OK
+2026-12-28 22:22:26 [es_associacao_municipios] INFO: [Spidermon] Item Validation Monitor/test_stat_monitor... SKIPPED (Unable to find 'spidermon/validation/fields/errors' in job stats.)
+2026-12-28 22:22:26 [es_associacao_municipios] INFO: [Spidermon] ----------------------------------------------------------------------
+2026-12-28 22:22:26 [es_associacao_municipios] INFO: [Spidermon] 5 monitors in 0.001s
+2026-12-28 22:22:26 [es_associacao_municipios] INFO: [Spidermon] OK (skipped=3)
+2026-12-28 22:22:26 [es_associacao_municipios] INFO: [Spidermon] -------------------------- FINISHED ACTIONS --------------------------
+2026-12-28 22:22:26 [es_associacao_municipios] INFO: [Spidermon] ----------------------------------------------------------------------
+2026-12-28 22:22:26 [es_associacao_municipios] INFO: [Spidermon] 0 actions in 0.000s
+2026-12-28 22:22:26 [es_associacao_municipios] INFO: [Spidermon] OK
+2026-12-28 22:22:26 [es_associacao_municipios] INFO: [Spidermon] --------------------------- PASSED ACTIONS ---------------------------
+2026-12-28 22:22:26 [es_associacao_municipios] INFO: [Spidermon] ----------------------------------------------------------------------
+2026-12-28 22:22:26 [es_associacao_municipios] INFO: [Spidermon] 0 actions in 0.000s
+2026-12-28 22:22:26 [es_associacao_municipios] INFO: [Spidermon] OK
+2026-12-28 22:22:26 [es_associacao_municipios] INFO: [Spidermon] --------------------------- FAILED ACTIONS ---------------------------
+2026-12-28 22:22:26 [es_associacao_municipios] INFO: [Spidermon] ----------------------------------------------------------------------
+2026-12-28 22:22:26 [es_associacao_municipios] INFO: [Spidermon] 1 action in 0.000s
+2026-12-28 22:22:26 [es_associacao_municipios] INFO: [Spidermon] OK (skipped=1)
+2026-12-28 22:22:26 [scrapy.extensions.feedexport] INFO: Stored csv feed (2 items) in: <local>
+2026-12-28 22:22:26 [scrapy.statscollectors] INFO: Dumping Scrapy stats:
+{'downloader/request_bytes': 1002,
+ 'downloader/request_count': 3,
+ 'downloader/request_method_count/GET': 3,
+ 'downloader/response_bytes': 44761747,
+ 'downloader/response_count': 3,
+ 'downloader/response_status_count/200': 3,
+ 'elapsed_time_seconds': 9.031306,
+ 'feedexport/success_count/FileFeedStorage': 1,
+ 'file_count': 2,
+ 'file_status_count/downloaded': 2,
+ 'finish_reason': 'finished',
+ 'finish_time': datetime.datetime(2026, 12, 29, 1, 22, 26, 132583, tzinfo=datetime.timezone.utc),
+ 'item_scraped_count': 2,
+ 'items_per_minute': 13.333333333333334,
+ 'log_count/DEBUG': 7,
+ 'log_count/INFO': 4,
+ 'log_count/WARNING': 4,
+ 'response_received_count': 3,
+ 'responses_per_minute': 20.0,
+ 'scheduler/dequeued': 1,
+ 'scheduler/dequeued/memory': 1,
+ 'scheduler/enqueued': 1,
+ 'scheduler/enqueued/memory': 1,
+ 'spidermon/validation/fields': 16,
+ 'spidermon/validation/items': 2,
+ 'spidermon/validation/validators': 1,
+ 'spidermon/validation/validators/item/jsonschema': True,
+ 'start_time': datetime.datetime(2026, 12, 29, 1, 22, 17, 101277, tzinfo=datetime.timezone.utc)}
+2026-12-28 22:22:26 [scrapy.core.engine] INFO: Spider closed (finished)

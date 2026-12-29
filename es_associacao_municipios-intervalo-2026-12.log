@@ -1,0 +1,267 @@
+2026-12-28 22:37:39 [scrapy.utils.log] INFO: Scrapy 2.14.2 started (bot: gazette)
+2026-12-28 22:37:39 [scrapy.utils.log] INFO: Versions:
+{'lxml': '6.1.1',
+ 'libxml2': '2.11.9',
+ 'cssselect': '1.4.0',
+ 'parsel': '1.11.0',
+ 'w3lib': '2.4.1',
+ 'Twisted': '25.5.0',
+ 'Python': '3.13.13 (main, Apr 14 2026, 14:30:19) [MSC v.1944 64 bit (AMD64)]',
+ 'pyOpenSSL': '26.3.0 (OpenSSL 4.0.1 9 Jun 2026)',
+ 'cryptography': '49.0.0',
+ 'Platform': 'Windows-11-10.0.26300-SP0'}
+2026-12-28 22:37:39 [scrapy.crawler] DEBUG: Using AsyncCrawlerProcess
+2026-12-28 22:37:39 [asyncio] DEBUG: Using selector: SelectSelector
+2026-12-28 22:37:39 [es_associacao_municipios] INFO: Collecting data from 2026-12-14 to 2026-12-23.
+2026-12-28 22:37:39 [scrapy.addons] INFO: Enabled addons:
+[]
+2026-12-28 22:37:39 [scrapy.utils.log] DEBUG: Using reactor: twisted.internet.asyncioreactor.AsyncioSelectorReactor
+2026-12-28 22:37:39 [scrapy.utils.log] DEBUG: Using asyncio event loop: asyncio.windows_events._WindowsSelectorEventLoop
+2026-12-28 22:37:39 [scrapy.extensions.telnet] INFO: Telnet Password: ***
+2026-12-28 22:37:45 [scrapy.middleware] WARNING: Disabled gazette.extensions.StatsPersist: QUERIDODIARIO_API_URL is not set. StatsPersist disabled.
+2026-12-28 22:37:45 [scrapy.middleware] INFO: Enabled extensions:
+['scrapy.extensions.corestats.CoreStats',
+ 'scrapy.extensions.logcount.LogCount',
+ 'scrapy.extensions.telnet.TelnetConsole',
+ 'scrapy.extensions.feedexport.FeedExporter',
+ 'scrapy.extensions.logstats.LogStats',
+ 'spidermon.contrib.scrapy.extensions.Spidermon']
+2026-12-28 22:37:45 [scrapy.crawler] INFO: Overridden settings:
+{'BOT_NAME': 'gazette',
+ 'COMMANDS_MODULE': 'gazette.commands',
+ 'DOWNLOAD_TIMEOUT': 360,
+ 'FILES_STORE_S3_ACL': '',
+ 'LOG_FILE': '<local>',
+ 'NEWSPIDER_MODULE': 'gazette.spiders',
+ 'SPIDER_MODULES': ['gazette.spiders'],
+ 'TEMPLATES_DIR': 'templates',
+ 'USER_AGENT': 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:108.0) '
+               'Gecko/20100101 Firefox/108.0'}
+2026-12-28 22:37:46 [scrapy.middleware] INFO: Enabled downloader middlewares:
+['scrapy.downloadermiddlewares.offsite.OffsiteMiddleware',
+ 'scrapy.downloadermiddlewares.httpauth.HttpAuthMiddleware',
+ 'scrapy.downloadermiddlewares.downloadtimeout.DownloadTimeoutMiddleware',
+ 'scrapy.downloadermiddlewares.defaultheaders.DefaultHeadersMiddleware',
+ 'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware',
+ 'scrapy.downloadermiddlewares.retry.RetryMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.MetaRefreshMiddleware',
+ 'gazette.middlewares.GazetteDownloaderMiddleware',
+ 'scrapy.downloadermiddlewares.httpcompression.HttpCompressionMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.RedirectMiddleware',
+ 'gazette.middlewares.ZyteSmartProxyMiddleware',
+ 'scrapy.downloadermiddlewares.cookies.CookiesMiddleware',
+ 'scrapy.downloadermiddlewares.httpproxy.HttpProxyMiddleware',
+ 'scrapy.downloadermiddlewares.stats.DownloaderStats']
+2026-12-28 22:37:46 [py.warnings] WARNING: <local>:44: ScrapyDeprecationWarning: GazetteDownloaderMiddleware.process_request() requires a spider argument, this is deprecated and the argument will not be passed in future Scrapy versions. If you need to access the spider instance you can save the crawler instance passed to from_crawler() and use its spider attribute.
+  self._check_mw_method_spider_arg(mw.process_request)
+
+2026-12-28 22:37:46 [py.warnings] WARNING: <local>:47: ScrapyDeprecationWarning: GazetteDownloaderMiddleware.process_response() requires a spider argument, this is deprecated and the argument will not be passed in future Scrapy versions. If you need to access the spider instance you can save the crawler instance passed to from_crawler() and use its spider attribute.
+  self._check_mw_method_spider_arg(mw.process_response)
+
+2026-12-28 22:37:46 [py.warnings] WARNING: <local>:50: ScrapyDeprecationWarning: GazetteDownloaderMiddleware.process_exception() requires a spider argument, this is deprecated and the argument will not be passed in future Scrapy versions. If you need to access the spider instance you can save the crawler instance passed to from_crawler() and use its spider attribute.
+  self._check_mw_method_spider_arg(mw.process_exception)
+
+2026-12-28 22:37:46 [scrapy.middleware] INFO: Enabled spider middlewares:
+['scrapy.spidermiddlewares.start.StartSpiderMiddleware',
+ 'scrapy.spidermiddlewares.httperror.HttpErrorMiddleware',
+ 'scrapy.spidermiddlewares.referer.RefererMiddleware',
+ 'scrapy.spidermiddlewares.urllength.UrlLengthMiddleware',
+ 'scrapy.spidermiddlewares.depth.DepthMiddleware']
+2026-12-28 22:37:48 [scrapy.middleware] INFO: Enabled item pipelines:
+['gazette.pipelines.GazetteDateFilteringPipeline',
+ 'gazette.pipelines.DefaultValuesPipeline',
+ 'gazette.pipelines.QueridoDiarioFilesPipeline',
+ 'spidermon.contrib.scrapy.pipelines.ItemValidationPipeline',
+ 'gazette.pipelines.ApiPipeline',
+ 'gazette.pipelines.SQLDatabasePipeline']
+2026-12-28 22:37:48 [scrapy.core.engine] INFO: Spider opened
+2026-12-28 22:37:51 [gazette.database.models] INFO: Populating 'querido_diario_spider' table - Please wait!
+2026-12-28 22:37:52 [gazette.database.models] INFO: Populating 'querido_diario_spider' table - Done!
+2026-12-28 22:37:52 [scrapy.extensions.logstats] INFO: Crawled 0 pages (at 0 pages/min), scraped 0 items (at 0 items/min)
+2026-12-28 22:37:52 [es_associacao_municipios] INFO: Spider opened: es_associacao_municipios
+2026-12-28 22:37:52 [scrapy.extensions.telnet] INFO: Telnet console listening on 127.0.0.1:6023
+2026-12-28 22:37:52 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://ioes.dio.es.gov.br/apifront/portal/edicoes/edicoes_from_data/2026-12-17.json?subtheme=dom> (referer: None)
+2026-12-28 22:37:53 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://ioes.dio.es.gov.br/apifront/portal/edicoes/edicoes_from_data/2026-12-19.json?subtheme=dom> (referer: None)
+2026-12-28 22:37:53 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://ioes.dio.es.gov.br/apifront/portal/edicoes/edicoes_from_data/2026-12-21.json?subtheme=dom> (referer: None)
+2026-12-28 22:37:53 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://ioes.dio.es.gov.br/apifront/portal/edicoes/edicoes_from_data/2026-12-14.json?subtheme=dom> (referer: None)
+2026-12-28 22:37:53 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://ioes.dio.es.gov.br/apifront/portal/edicoes/edicoes_from_data/2026-12-16.json?subtheme=dom> (referer: None)
+2026-12-28 22:37:53 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://ioes.dio.es.gov.br/apifront/portal/edicoes/edicoes_from_data/2026-12-20.json?subtheme=dom> (referer: None)
+2026-12-28 22:37:53 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://ioes.dio.es.gov.br/apifront/portal/edicoes/edicoes_from_data/2026-12-15.json?subtheme=dom> (referer: None)
+2026-12-28 22:37:53 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://ioes.dio.es.gov.br/apifront/portal/edicoes/edicoes_from_data/2026-12-18.json?subtheme=dom> (referer: None)
+2026-12-28 22:37:53 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://ioes.dio.es.gov.br/apifront/portal/edicoes/edicoes_from_data/2026-12-22.json?subtheme=dom> (referer: None)
+2026-12-28 22:37:53 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://ioes.dio.es.gov.br/apifront/portal/edicoes/edicoes_from_data/2026-12-23.json?subtheme=dom> (referer: None)
+2026-12-28 22:38:02 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://ioes.dio.es.gov.br/portal/edicoes/download/11730> (referer: None)
+2026-12-28 22:38:02 [scrapy.pipelines.files] DEBUG: File (downloaded): Downloaded file from <GET https://ioes.dio.es.gov.br/portal/edicoes/download/11730> referred in <None>
+2026-12-28 22:38:02 [scrapy.core.scraper] DEBUG: Scraped from <200 https://ioes.dio.es.gov.br/apifront/portal/edicoes/edicoes_from_data/2026-12-15.json?subtheme=dom>
+
+{'date': '2026-12-15',
+ 'edition_number': 3148,
+ 'file_urls': ['https://ioes.dio.es.gov.br/portal/edicoes/download/11730'],
+ 'files': [{'checksum': 'b2534917144a09a7b70f641d1633047c',
+            'path': '3200000\\2026-12-15\\41eaa8112fa02cc8d25e3c8e6b2bcafbb8fe287d.pdf',
+            'status': 'downloaded',
+            'url': 'https://ioes.dio.es.gov.br/portal/edicoes/download/11730'}],
+ 'is_extra_edition': False,
+ 'power': 'executive_legislative',
+ 'scraped_at': '2026-12-29T01:37:53.211738Z',
+ 'territory_id': '3200000'}
+2026-12-28 22:38:03 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://ioes.dio.es.gov.br/portal/edicoes/download/11757> (referer: None)
+2026-12-28 22:38:03 [scrapy.pipelines.files] DEBUG: File (downloaded): Downloaded file from <GET https://ioes.dio.es.gov.br/portal/edicoes/download/11757> referred in <None>
+2026-12-28 22:38:03 [es_associacao_municipios] WARNING: Something wrong has happened when adding the gazette in the database. Date: 2026-12-22. File Checksum: 9d3e785bfc58594bfff054e5d449d9c9. Details: ('(sqlite3.IntegrityError) UNIQUE constraint failed: gazettes.territory_id, gazettes.date, gazettes.file_checksum',)
+2026-12-28 22:38:03 [scrapy.core.scraper] DEBUG: Scraped from <200 https://ioes.dio.es.gov.br/apifront/portal/edicoes/edicoes_from_data/2026-12-22.json?subtheme=dom>
+
+{'date': '2026-12-22',
+ 'edition_number': 3153,
+ 'file_urls': ['https://ioes.dio.es.gov.br/portal/edicoes/download/11757'],
+ 'files': [{'checksum': '9d3e785bfc58594bfff054e5d449d9c9',
+            'path': '3200000\\2026-12-22\\55e7b71e3eda8b4b13e3aac2c46e5a44705aef53.pdf',
+            'status': 'downloaded',
+            'url': 'https://ioes.dio.es.gov.br/portal/edicoes/download/11757'}],
+ 'is_extra_edition': False,
+ 'power': 'executive_legislative',
+ 'scraped_at': '2026-12-29T01:37:53.289695Z',
+ 'territory_id': '3200000'}
+2026-12-28 22:38:05 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://ioes.dio.es.gov.br/portal/edicoes/download/11744> (referer: None)
+2026-12-28 22:38:05 [scrapy.pipelines.files] DEBUG: File (downloaded): Downloaded file from <GET https://ioes.dio.es.gov.br/portal/edicoes/download/11744> referred in <None>
+2026-12-28 22:38:05 [scrapy.core.scraper] DEBUG: Scraped from <200 https://ioes.dio.es.gov.br/apifront/portal/edicoes/edicoes_from_data/2026-12-18.json?subtheme=dom>
+
+{'date': '2026-12-18',
+ 'edition_number': 3151,
+ 'file_urls': ['https://ioes.dio.es.gov.br/portal/edicoes/download/11744'],
+ 'files': [{'checksum': '631e0864b3ee574c7225fa86d249145c',
+            'path': '3200000\\2026-12-18\\192b1c7307eb1890bcb1893e8ccace79e6fec065.pdf',
+            'status': 'downloaded',
+            'url': 'https://ioes.dio.es.gov.br/portal/edicoes/download/11744'}],
+ 'is_extra_edition': False,
+ 'power': 'executive_legislative',
+ 'scraped_at': '2026-12-29T01:37:53.213678Z',
+ 'territory_id': '3200000'}
+2026-12-28 22:38:07 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://ioes.dio.es.gov.br/portal/edicoes/download/11740> (referer: None)
+2026-12-28 22:38:07 [scrapy.pipelines.files] DEBUG: File (downloaded): Downloaded file from <GET https://ioes.dio.es.gov.br/portal/edicoes/download/11740> referred in <None>
+2026-12-28 22:38:07 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://ioes.dio.es.gov.br/portal/edicoes/download/11762> (referer: None)
+2026-12-28 22:38:08 [scrapy.pipelines.files] DEBUG: File (downloaded): Downloaded file from <GET https://ioes.dio.es.gov.br/portal/edicoes/download/11762> referred in <None>
+2026-12-28 22:38:08 [scrapy.core.scraper] DEBUG: Scraped from <200 https://ioes.dio.es.gov.br/apifront/portal/edicoes/edicoes_from_data/2026-12-17.json?subtheme=dom>
+
+{'date': '2026-12-17',
+ 'edition_number': 3150,
+ 'file_urls': ['https://ioes.dio.es.gov.br/portal/edicoes/download/11740'],
+ 'files': [{'checksum': 'fcadf09fdd21a84e8274ea087e2bcc66',
+            'path': '3200000\\2026-12-17\\f81b4a19809d1806dc0b3c35e7eff8850f84a5ed.pdf',
+            'status': 'downloaded',
+            'url': 'https://ioes.dio.es.gov.br/portal/edicoes/download/11740'}],
+ 'is_extra_edition': False,
+ 'power': 'executive_legislative',
+ 'scraped_at': '2026-12-29T01:37:53.117216Z',
+ 'territory_id': '3200000'}
+2026-12-28 22:38:08 [es_associacao_municipios] WARNING: Something wrong has happened when adding the gazette in the database. Date: 2026-12-23. File Checksum: 8a23f2404ea0e4f7603a70286e5e958e. Details: ('(sqlite3.IntegrityError) UNIQUE constraint failed: gazettes.territory_id, gazettes.date, gazettes.file_checksum',)
+2026-12-28 22:38:08 [scrapy.core.scraper] DEBUG: Scraped from <200 https://ioes.dio.es.gov.br/apifront/portal/edicoes/edicoes_from_data/2026-12-23.json?subtheme=dom>
+
+{'date': '2026-12-23',
+ 'edition_number': 3154,
+ 'file_urls': ['https://ioes.dio.es.gov.br/portal/edicoes/download/11762'],
+ 'files': [{'checksum': '8a23f2404ea0e4f7603a70286e5e958e',
+            'path': '3200000\\2026-12-23\\b83af9305a78a1b1233ee8a82c54a876afda7669.pdf',
+            'status': 'downloaded',
+            'url': 'https://ioes.dio.es.gov.br/portal/edicoes/download/11762'}],
+ 'is_extra_edition': False,
+ 'power': 'executive_legislative',
+ 'scraped_at': '2026-12-29T01:37:53.384839Z',
+ 'territory_id': '3200000'}
+2026-12-28 22:38:08 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://ioes.dio.es.gov.br/portal/edicoes/download/11725> (referer: None)
+2026-12-28 22:38:08 [scrapy.pipelines.files] DEBUG: File (downloaded): Downloaded file from <GET https://ioes.dio.es.gov.br/portal/edicoes/download/11725> referred in <None>
+2026-12-28 22:38:08 [scrapy.core.scraper] DEBUG: Scraped from <200 https://ioes.dio.es.gov.br/apifront/portal/edicoes/edicoes_from_data/2026-12-14.json?subtheme=dom>
+
+{'date': '2026-12-14',
+ 'edition_number': 3147,
+ 'file_urls': ['https://ioes.dio.es.gov.br/portal/edicoes/download/11725'],
+ 'files': [{'checksum': '896bde28f3f22457cef9a7f582d77915',
+            'path': '3200000\\2026-12-14\\91f66b193d961f0bdfa36e123ffc2ad8cf0b727e.pdf',
+            'status': 'downloaded',
+            'url': 'https://ioes.dio.es.gov.br/portal/edicoes/download/11725'}],
+ 'is_extra_edition': False,
+ 'power': 'executive_legislative',
+ 'scraped_at': '2026-12-29T01:37:53.204029Z',
+ 'territory_id': '3200000'}
+2026-12-28 22:38:08 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://ioes.dio.es.gov.br/portal/edicoes/download/11735> (referer: None)
+2026-12-28 22:38:08 [scrapy.pipelines.files] DEBUG: File (downloaded): Downloaded file from <GET https://ioes.dio.es.gov.br/portal/edicoes/download/11735> referred in <None>
+2026-12-28 22:38:09 [scrapy.core.scraper] DEBUG: Scraped from <200 https://ioes.dio.es.gov.br/apifront/portal/edicoes/edicoes_from_data/2026-12-16.json?subtheme=dom>
+
+{'date': '2026-12-16',
+ 'edition_number': 3149,
+ 'file_urls': ['https://ioes.dio.es.gov.br/portal/edicoes/download/11735'],
+ 'files': [{'checksum': '37f0b381e7bf823632e0e1e9d0cac106',
+            'path': '3200000\\2026-12-16\\339548ddc2e62faffbbaab99c0149e1d542aab5e.pdf',
+            'status': 'downloaded',
+            'url': 'https://ioes.dio.es.gov.br/portal/edicoes/download/11735'}],
+ 'is_extra_edition': False,
+ 'power': 'executive_legislative',
+ 'scraped_at': '2026-12-29T01:37:53.205167Z',
+ 'territory_id': '3200000'}
+2026-12-28 22:38:11 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://ioes.dio.es.gov.br/portal/edicoes/download/11751> (referer: None)
+2026-12-28 22:38:11 [scrapy.pipelines.files] DEBUG: File (downloaded): Downloaded file from <GET https://ioes.dio.es.gov.br/portal/edicoes/download/11751> referred in <None>
+2026-12-28 22:38:11 [scrapy.core.scraper] DEBUG: Scraped from <200 https://ioes.dio.es.gov.br/apifront/portal/edicoes/edicoes_from_data/2026-12-21.json?subtheme=dom>
+
+{'date': '2026-12-21',
+ 'edition_number': 3152,
+ 'file_urls': ['https://ioes.dio.es.gov.br/portal/edicoes/download/11751'],
+ 'files': [{'checksum': 'fcf83e41751b462b256a0ed345b7baac',
+            'path': '3200000\\2026-12-21\\3f13f63a31b8654ce653310dbba011d9a1330110.pdf',
+            'status': 'downloaded',
+            'url': 'https://ioes.dio.es.gov.br/portal/edicoes/download/11751'}],
+ 'is_extra_edition': False,
+ 'power': 'executive_legislative',
+ 'scraped_at': '2026-12-29T01:37:53.203083Z',
+ 'territory_id': '3200000'}
+2026-12-28 22:38:11 [scrapy.core.engine] INFO: Closing spider (finished)
+2026-12-28 22:38:11 [es_associacao_municipios] INFO: [Spidermon] ------------------------------ MONITORS ------------------------------
+2026-12-28 22:38:11 [es_associacao_municipios] INFO: [Spidermon] Comparison Between Executions/Days without gazettes... SKIPPED (QUERIDODIARIO_API_URL is not set. Monitor disabled.)
+2026-12-28 22:38:11 [es_associacao_municipios] INFO: [Spidermon] Requests/Items Ratio/Ratio of requests over items scraped count... OK
+2026-12-28 22:38:11 [es_associacao_municipios] INFO: [Spidermon] Error Count Monitor/test_stat_monitor... SKIPPED (Unable to find 'log_count/ERROR' in job stats.)
+2026-12-28 22:38:11 [es_associacao_municipios] INFO: [Spidermon] Finish Reason Monitor/Should have the expected finished reason(s)... OK
+2026-12-28 22:38:11 [es_associacao_municipios] INFO: [Spidermon] Item Validation Monitor/test_stat_monitor... SKIPPED (Unable to find 'spidermon/validation/fields/errors' in job stats.)
+2026-12-28 22:38:11 [es_associacao_municipios] INFO: [Spidermon] ----------------------------------------------------------------------
+2026-12-28 22:38:11 [es_associacao_municipios] INFO: [Spidermon] 5 monitors in 0.002s
+2026-12-28 22:38:11 [es_associacao_municipios] INFO: [Spidermon] OK (skipped=3)
+2026-12-28 22:38:11 [es_associacao_municipios] INFO: [Spidermon] -------------------------- FINISHED ACTIONS --------------------------
+2026-12-28 22:38:11 [es_associacao_municipios] INFO: [Spidermon] ----------------------------------------------------------------------
+2026-12-28 22:38:11 [es_associacao_municipios] INFO: [Spidermon] 0 actions in 0.000s
+2026-12-28 22:38:11 [es_associacao_municipios] INFO: [Spidermon] OK
+2026-12-28 22:38:11 [es_associacao_municipios] INFO: [Spidermon] --------------------------- PASSED ACTIONS ---------------------------
+2026-12-28 22:38:11 [es_associacao_municipios] INFO: [Spidermon] ----------------------------------------------------------------------
+2026-12-28 22:38:11 [es_associacao_municipios] INFO: [Spidermon] 0 actions in 0.000s
+2026-12-28 22:38:11 [es_associacao_municipios] INFO: [Spidermon] OK
+2026-12-28 22:38:11 [es_associacao_municipios] INFO: [Spidermon] --------------------------- FAILED ACTIONS ---------------------------
+2026-12-28 22:38:11 [es_associacao_municipios] INFO: [Spidermon] ----------------------------------------------------------------------
+2026-12-28 22:38:11 [es_associacao_municipios] INFO: [Spidermon] 1 action in 0.000s
+2026-12-28 22:38:11 [es_associacao_municipios] INFO: [Spidermon] OK (skipped=1)
+2026-12-28 22:38:11 [scrapy.extensions.feedexport] INFO: Stored csv feed (8 items) in: <local>
+2026-12-28 22:38:11 [scrapy.statscollectors] INFO: Dumping Scrapy stats:
+{'downloader/request_bytes': 6000,
+ 'downloader/request_count': 18,
+ 'downloader/request_method_count/GET': 18,
+ 'downloader/response_bytes': 78942481,
+ 'downloader/response_count': 18,
+ 'downloader/response_status_count/200': 18,
+ 'elapsed_time_seconds': 19.509418,
+ 'feedexport/success_count/FileFeedStorage': 1,
+ 'file_count': 8,
+ 'file_status_count/downloaded': 8,
+ 'finish_reason': 'finished',
+ 'finish_time': datetime.datetime(2026, 12, 29, 1, 38, 11, 632029, tzinfo=datetime.timezone.utc),
+ 'item_scraped_count': 8,
+ 'items_per_minute': 25.263157894736842,
+ 'log_count/DEBUG': 34,
+ 'log_count/INFO': 4,
+ 'log_count/WARNING': 2,
+ 'response_received_count': 18,
+ 'responses_per_minute': 56.8421052631579,
+ 'scheduler/dequeued': 10,
+ 'scheduler/dequeued/memory': 10,
+ 'scheduler/enqueued': 10,
+ 'scheduler/enqueued/memory': 10,
+ 'spidermon/validation/fields': 64,
+ 'spidermon/validation/items': 8,
+ 'spidermon/validation/validators': 1,
+ 'spidermon/validation/validators/item/jsonschema': True,
+ 'start_time': datetime.datetime(2026, 12, 29, 1, 37, 52, 122611, tzinfo=datetime.timezone.utc)}
+2026-12-28 22:38:11 [scrapy.core.engine] INFO: Spider closed (finished)
