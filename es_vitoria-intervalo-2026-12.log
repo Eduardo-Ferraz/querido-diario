@@ -1,0 +1,401 @@
+2026-12-28 22:19:32 [scrapy.utils.log] INFO: Scrapy 2.14.2 started (bot: gazette)
+2026-12-28 22:19:32 [scrapy.utils.log] INFO: Versions:
+{'lxml': '6.1.1',
+ 'libxml2': '2.11.9',
+ 'cssselect': '1.4.0',
+ 'parsel': '1.11.0',
+ 'w3lib': '2.4.1',
+ 'Twisted': '25.5.0',
+ 'Python': '3.13.13 (main, Apr 14 2026, 14:30:19) [MSC v.1944 64 bit (AMD64)]',
+ 'pyOpenSSL': '26.3.0 (OpenSSL 4.0.1 9 Jun 2026)',
+ 'cryptography': '49.0.0',
+ 'Platform': 'Windows-11-10.0.26300-SP0'}
+2026-12-28 22:19:32 [scrapy.crawler] DEBUG: Using AsyncCrawlerProcess
+2026-12-28 22:19:32 [asyncio] DEBUG: Using selector: SelectSelector
+2026-12-28 22:19:32 [es_vitoria] INFO: Collecting data from 2026-12-01 to 2026-12-28.
+2026-12-28 22:19:32 [scrapy.addons] INFO: Enabled addons:
+[]
+2026-12-28 22:19:32 [scrapy.utils.log] DEBUG: Using reactor: twisted.internet.asyncioreactor.AsyncioSelectorReactor
+2026-12-28 22:19:32 [scrapy.utils.log] DEBUG: Using asyncio event loop: asyncio.windows_events._WindowsSelectorEventLoop
+2026-12-28 22:19:32 [scrapy.extensions.telnet] INFO: Telnet Password: ***
+2026-12-28 22:19:34 [scrapy.middleware] WARNING: Disabled gazette.extensions.StatsPersist: QUERIDODIARIO_API_URL is not set. StatsPersist disabled.
+2026-12-28 22:19:34 [scrapy.middleware] INFO: Enabled extensions:
+['scrapy.extensions.corestats.CoreStats',
+ 'scrapy.extensions.logcount.LogCount',
+ 'scrapy.extensions.telnet.TelnetConsole',
+ 'scrapy.extensions.feedexport.FeedExporter',
+ 'scrapy.extensions.logstats.LogStats',
+ 'spidermon.contrib.scrapy.extensions.Spidermon']
+2026-12-28 22:19:35 [scrapy.crawler] INFO: Overridden settings:
+{'BOT_NAME': 'gazette',
+ 'COMMANDS_MODULE': 'gazette.commands',
+ 'DOWNLOAD_DELAY': 0.3,
+ 'DOWNLOAD_TIMEOUT': 360,
+ 'FILES_STORE_S3_ACL': '',
+ 'LOG_FILE': '<local>/qd/es_vitoria-2026-12-01-intervalo.log',
+ 'NEWSPIDER_MODULE': 'gazette.spiders',
+ 'SPIDER_MODULES': ['gazette.spiders'],
+ 'TEMPLATES_DIR': 'templates',
+ 'USER_AGENT': 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:108.0) '
+               'Gecko/20100101 Firefox/108.0'}
+2026-12-28 22:19:37 [scrapy.middleware] INFO: Enabled downloader middlewares:
+['scrapy.downloadermiddlewares.offsite.OffsiteMiddleware',
+ 'scrapy.downloadermiddlewares.httpauth.HttpAuthMiddleware',
+ 'scrapy.downloadermiddlewares.downloadtimeout.DownloadTimeoutMiddleware',
+ 'scrapy.downloadermiddlewares.defaultheaders.DefaultHeadersMiddleware',
+ 'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware',
+ 'scrapy.downloadermiddlewares.retry.RetryMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.MetaRefreshMiddleware',
+ 'gazette.middlewares.GazetteDownloaderMiddleware',
+ 'scrapy.downloadermiddlewares.httpcompression.HttpCompressionMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.RedirectMiddleware',
+ 'gazette.middlewares.ZyteSmartProxyMiddleware',
+ 'scrapy.downloadermiddlewares.cookies.CookiesMiddleware',
+ 'scrapy.downloadermiddlewares.httpproxy.HttpProxyMiddleware',
+ 'scrapy.downloadermiddlewares.stats.DownloaderStats']
+2026-12-28 22:19:37 [py.warnings] WARNING: <local>:44: ScrapyDeprecationWarning: GazetteDownloaderMiddleware.process_request() requires a spider argument, this is deprecated and the argument will not be passed in future Scrapy versions. If you need to access the spider instance you can save the crawler instance passed to from_crawler() and use its spider attribute.
+  self._check_mw_method_spider_arg(mw.process_request)
+
+2026-12-28 22:19:37 [py.warnings] WARNING: <local>:47: ScrapyDeprecationWarning: GazetteDownloaderMiddleware.process_response() requires a spider argument, this is deprecated and the argument will not be passed in future Scrapy versions. If you need to access the spider instance you can save the crawler instance passed to from_crawler() and use its spider attribute.
+  self._check_mw_method_spider_arg(mw.process_response)
+
+2026-12-28 22:19:37 [py.warnings] WARNING: <local>:50: ScrapyDeprecationWarning: GazetteDownloaderMiddleware.process_exception() requires a spider argument, this is deprecated and the argument will not be passed in future Scrapy versions. If you need to access the spider instance you can save the crawler instance passed to from_crawler() and use its spider attribute.
+  self._check_mw_method_spider_arg(mw.process_exception)
+
+2026-12-28 22:19:37 [scrapy.middleware] INFO: Enabled spider middlewares:
+['scrapy.spidermiddlewares.start.StartSpiderMiddleware',
+ 'scrapy.spidermiddlewares.httperror.HttpErrorMiddleware',
+ 'scrapy.spidermiddlewares.referer.RefererMiddleware',
+ 'scrapy.spidermiddlewares.urllength.UrlLengthMiddleware',
+ 'scrapy.spidermiddlewares.depth.DepthMiddleware']
+2026-12-28 22:19:38 [scrapy.middleware] INFO: Enabled item pipelines:
+['gazette.pipelines.GazetteDateFilteringPipeline',
+ 'gazette.pipelines.DefaultValuesPipeline',
+ 'gazette.pipelines.QueridoDiarioFilesPipeline',
+ 'spidermon.contrib.scrapy.pipelines.ItemValidationPipeline',
+ 'gazette.pipelines.ApiPipeline',
+ 'gazette.pipelines.SQLDatabasePipeline']
+2026-12-28 22:19:38 [scrapy.core.engine] INFO: Spider opened
+2026-12-28 22:19:38 [gazette.database.models] INFO: Populating 'querido_diario_spider' table - Please wait!
+2026-12-28 22:19:38 [gazette.database.models] INFO: Populating 'querido_diario_spider' table - Done!
+2026-12-28 22:19:38 [scrapy.extensions.logstats] INFO: Crawled 0 pages (at 0 pages/min), scraped 0 items (at 0 items/min)
+2026-12-28 22:19:38 [es_vitoria] INFO: Spider opened: es_vitoria
+2026-12-28 22:19:38 [scrapy.extensions.telnet] INFO: Telnet console listening on 127.0.0.1:6023
+2026-12-28 22:19:39 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://diariooficial.vitoria.es.gov.br/> (referer: None)
+2026-12-28 22:19:39 [scrapy.core.engine] DEBUG: Crawled (200) <POST https://diariooficial.vitoria.es.gov.br/> (referer: https://diariooficial.vitoria.es.gov.br/)
+2026-12-28 22:19:39 [scrapy.core.engine] DEBUG: Crawled (200) <POST https://diariooficial.vitoria.es.gov.br/> (referer: https://diariooficial.vitoria.es.gov.br/)
+2026-12-28 22:19:39 [scrapy.pipelines.files] DEBUG: File (uptodate): Downloaded file from <GET https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2Y7zkwwmyZhyiAhIkSnqVflNuqntLs3HUTDtlHj6obPA> referred in <None>
+2026-12-28 22:19:39 [scrapy.pipelines.files] DEBUG: File (uptodate): Downloaded file from <GET https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2Y7zkwwmyZhyQx6VJNPXU9D7wiAm3ONpEeffLSfjPX9k> referred in <None>
+2026-12-28 22:19:39 [scrapy.pipelines.files] DEBUG: File (uptodate): Downloaded file from <GET https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2Y7zkwwmyZhyfey7RVohUInO5KlMjr3G4GQM4Ewmr91s> referred in <None>
+2026-12-28 22:19:40 [scrapy.pipelines.files] DEBUG: File (uptodate): Downloaded file from <GET https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2Y7zkwwmyZhycjHfVD8kHmZiWgP1ULK9Z%2fBHM02q5Dyl> referred in <None>
+2026-12-28 22:19:40 [scrapy.pipelines.files] DEBUG: File (uptodate): Downloaded file from <GET https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2Y7zkwwmyZhyqHyK7joNngoo%2fYB%2bVqkjBA9jTzedljNd> referred in <None>
+2026-12-28 22:19:40 [scrapy.pipelines.files] DEBUG: File (uptodate): Downloaded file from <GET https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2Y7zkwwmyZhyPPI3Jm11BQgfeIC0Ytfw9QTZHJ2NzxKA> referred in <None>
+2026-12-28 22:19:40 [scrapy.pipelines.files] DEBUG: File (uptodate): Downloaded file from <GET https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2Y7zkwwmyZhyo%2bgR5JSnUeq2iwVSgkYlRU94WSw67ZQs> referred in <None>
+2026-12-28 22:19:40 [scrapy.pipelines.files] DEBUG: File (uptodate): Downloaded file from <GET https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2Y7zkwwmyZhyCsZ2TWBjSzEBaVmcueQS4cxsXetT2vjV> referred in <None>
+2026-12-28 22:19:40 [scrapy.pipelines.files] DEBUG: File (uptodate): Downloaded file from <GET https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2eoYDdsw0XIXNjxPHryPesU5loAaNs8XUuENMzm9XQcR> referred in <None>
+2026-12-28 22:19:40 [scrapy.pipelines.files] DEBUG: File (uptodate): Downloaded file from <GET https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2eoYDdsw0XIXb1gE7%2bA7fMraudlSEAT1kcVwxHnjAeLr> referred in <None>
+2026-12-28 22:19:40 [scrapy.pipelines.files] DEBUG: File (uptodate): Downloaded file from <GET https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2eoYDdsw0XIXxQiL%2fJcTTlEH5WK0WKrWTEHbgAv%2f%2bCRW> referred in <None>
+2026-12-28 22:19:40 [scrapy.core.scraper] DEBUG: Scraped from <200 https://diariooficial.vitoria.es.gov.br/>
+
+{'date': '2026-12-28',
+ 'edition_number': '',
+ 'file_urls': ['https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2Y7zkwwmyZhyiAhIkSnqVflNuqntLs3HUTDtlHj6obPA'],
+ 'files': [{'checksum': 'f855dae5d9eab021b5b3a28cff7993ed',
+            'path': '3205309\\2026-12-28\\899e8a2a885a0a9c06859181f762f633e3e1d4a9.xsl',
+            'status': 'uptodate',
+            'url': 'https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2Y7zkwwmyZhyiAhIkSnqVflNuqntLs3HUTDtlHj6obPA'}],
+ 'is_extra_edition': False,
+ 'power': 'executive',
+ 'scraped_at': '2026-12-29T01:19:39.720187Z',
+ 'territory_id': '3205309'}
+2026-12-28 22:19:40 [scrapy.core.scraper] DEBUG: Scraped from <200 https://diariooficial.vitoria.es.gov.br/>
+
+{'date': '2026-12-23',
+ 'edition_number': '',
+ 'file_urls': ['https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2Y7zkwwmyZhyQx6VJNPXU9D7wiAm3ONpEeffLSfjPX9k'],
+ 'files': [{'checksum': '1afa5be0e9238424118ba2b69ae7bee3',
+            'path': '3205309\\2026-12-23\\7eb41e3bc8d2e0fc0591804ea628336e1162af01.xsl',
+            'status': 'uptodate',
+            'url': 'https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2Y7zkwwmyZhyQx6VJNPXU9D7wiAm3ONpEeffLSfjPX9k'}],
+ 'is_extra_edition': False,
+ 'power': 'executive',
+ 'scraped_at': '2026-12-29T01:19:39.720391Z',
+ 'territory_id': '3205309'}
+2026-12-28 22:19:40 [scrapy.core.scraper] DEBUG: Scraped from <200 https://diariooficial.vitoria.es.gov.br/>
+
+{'date': '2026-12-22',
+ 'edition_number': '',
+ 'file_urls': ['https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2Y7zkwwmyZhyfey7RVohUInO5KlMjr3G4GQM4Ewmr91s'],
+ 'files': [{'checksum': '49884fc25199d434bf100b9ae23fa72c',
+            'path': '3205309\\2026-12-22\\56498dc3a17804b549cb014a0e6c4518d0ae7fe0.xsl',
+            'status': 'uptodate',
+            'url': 'https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2Y7zkwwmyZhyfey7RVohUInO5KlMjr3G4GQM4Ewmr91s'}],
+ 'is_extra_edition': False,
+ 'power': 'executive',
+ 'scraped_at': '2026-12-29T01:19:39.720501Z',
+ 'territory_id': '3205309'}
+2026-12-28 22:19:40 [scrapy.core.scraper] DEBUG: Scraped from <200 https://diariooficial.vitoria.es.gov.br/>
+
+{'date': '2026-12-21',
+ 'edition_number': '',
+ 'file_urls': ['https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2Y7zkwwmyZhycjHfVD8kHmZiWgP1ULK9Z%2fBHM02q5Dyl'],
+ 'files': [{'checksum': 'f05a3324ecc89806fd7cf40b50e0efb5',
+            'path': '3205309\\2026-12-21\\ac0a1f2f786e9e004e89ea01b6f8c3353e179699.xsl',
+            'status': 'uptodate',
+            'url': 'https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2Y7zkwwmyZhycjHfVD8kHmZiWgP1ULK9Z%2fBHM02q5Dyl'}],
+ 'is_extra_edition': False,
+ 'power': 'executive',
+ 'scraped_at': '2026-12-29T01:19:39.720592Z',
+ 'territory_id': '3205309'}
+2026-12-28 22:19:40 [scrapy.core.scraper] DEBUG: Scraped from <200 https://diariooficial.vitoria.es.gov.br/>
+
+{'date': '2026-12-18',
+ 'edition_number': '',
+ 'file_urls': ['https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2Y7zkwwmyZhyqHyK7joNngoo%2fYB%2bVqkjBA9jTzedljNd'],
+ 'files': [{'checksum': 'e261f34a481cfc1f426578d8df076108',
+            'path': '3205309\\2026-12-18\\9e1f4573597fa777907190c06c02337d080c0fe4.xsl',
+            'status': 'uptodate',
+            'url': 'https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2Y7zkwwmyZhyqHyK7joNngoo%2fYB%2bVqkjBA9jTzedljNd'}],
+ 'is_extra_edition': False,
+ 'power': 'executive',
+ 'scraped_at': '2026-12-29T01:19:39.720677Z',
+ 'territory_id': '3205309'}
+2026-12-28 22:19:40 [scrapy.core.scraper] DEBUG: Scraped from <200 https://diariooficial.vitoria.es.gov.br/>
+
+{'date': '2026-12-17',
+ 'edition_number': '',
+ 'file_urls': ['https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2Y7zkwwmyZhyPPI3Jm11BQgfeIC0Ytfw9QTZHJ2NzxKA'],
+ 'files': [{'checksum': 'da838355cb4638877c25aef1e570fe28',
+            'path': '3205309\\2026-12-17\\acf8b224fba9dff739c2e0f3396855d5e96b0221.xsl',
+            'status': 'uptodate',
+            'url': 'https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2Y7zkwwmyZhyPPI3Jm11BQgfeIC0Ytfw9QTZHJ2NzxKA'}],
+ 'is_extra_edition': False,
+ 'power': 'executive',
+ 'scraped_at': '2026-12-29T01:19:39.720759Z',
+ 'territory_id': '3205309'}
+2026-12-28 22:19:40 [scrapy.core.scraper] DEBUG: Scraped from <200 https://diariooficial.vitoria.es.gov.br/>
+
+{'date': '2026-12-16',
+ 'edition_number': '',
+ 'file_urls': ['https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2Y7zkwwmyZhyo%2bgR5JSnUeq2iwVSgkYlRU94WSw67ZQs'],
+ 'files': [{'checksum': 'd251c411c7d25107ee8b1bf8dbc0809c',
+            'path': '3205309\\2026-12-16\\43efd35527713def0a5e0ce8657b4b8132233b1a.xsl',
+            'status': 'uptodate',
+            'url': 'https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2Y7zkwwmyZhyo%2bgR5JSnUeq2iwVSgkYlRU94WSw67ZQs'}],
+ 'is_extra_edition': False,
+ 'power': 'executive',
+ 'scraped_at': '2026-12-29T01:19:39.720841Z',
+ 'territory_id': '3205309'}
+2026-12-28 22:19:40 [scrapy.core.scraper] DEBUG: Scraped from <200 https://diariooficial.vitoria.es.gov.br/>
+
+{'date': '2026-12-15',
+ 'edition_number': '',
+ 'file_urls': ['https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2Y7zkwwmyZhyCsZ2TWBjSzEBaVmcueQS4cxsXetT2vjV'],
+ 'files': [{'checksum': 'fd97e403291a4ad4a92fb945de6e9b22',
+            'path': '3205309\\2026-12-15\\3e882240558a2623262c1cfedae8f46921b0ab13.xsl',
+            'status': 'uptodate',
+            'url': 'https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2Y7zkwwmyZhyCsZ2TWBjSzEBaVmcueQS4cxsXetT2vjV'}],
+ 'is_extra_edition': False,
+ 'power': 'executive',
+ 'scraped_at': '2026-12-29T01:19:39.720920Z',
+ 'territory_id': '3205309'}
+2026-12-28 22:19:40 [scrapy.core.scraper] DEBUG: Scraped from <200 https://diariooficial.vitoria.es.gov.br/>
+
+{'date': '2026-12-14',
+ 'edition_number': '',
+ 'file_urls': ['https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2eoYDdsw0XIXNjxPHryPesU5loAaNs8XUuENMzm9XQcR'],
+ 'files': [{'checksum': 'da35ae914fee11b1f5040e9bbd3dac34',
+            'path': '3205309\\2026-12-14\\978d11caefb790cb82752d542f877e24256fd7a3.xsl',
+            'status': 'uptodate',
+            'url': 'https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2eoYDdsw0XIXNjxPHryPesU5loAaNs8XUuENMzm9XQcR'}],
+ 'is_extra_edition': False,
+ 'power': 'executive',
+ 'scraped_at': '2026-12-29T01:19:39.721002Z',
+ 'territory_id': '3205309'}
+2026-12-28 22:19:40 [scrapy.core.scraper] DEBUG: Scraped from <200 https://diariooficial.vitoria.es.gov.br/>
+
+{'date': '2026-12-11',
+ 'edition_number': '',
+ 'file_urls': ['https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2eoYDdsw0XIXb1gE7%2bA7fMraudlSEAT1kcVwxHnjAeLr'],
+ 'files': [{'checksum': 'b593de349b2c0afaa3c76402f23c5477',
+            'path': '3205309\\2026-12-11\\bf071894d0b3a50946c9e8ccbc8f80a91108c4b5.xsl',
+            'status': 'uptodate',
+            'url': 'https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2eoYDdsw0XIXb1gE7%2bA7fMraudlSEAT1kcVwxHnjAeLr'}],
+ 'is_extra_edition': False,
+ 'power': 'executive',
+ 'scraped_at': '2026-12-29T01:19:39.721084Z',
+ 'territory_id': '3205309'}
+2026-12-28 22:19:40 [scrapy.core.scraper] DEBUG: Scraped from <200 https://diariooficial.vitoria.es.gov.br/>
+
+{'date': '2026-12-10',
+ 'edition_number': '',
+ 'file_urls': ['https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2eoYDdsw0XIXxQiL%2fJcTTlEH5WK0WKrWTEHbgAv%2f%2bCRW'],
+ 'files': [{'checksum': '5727acc59077e2c35d3f1fbdf6449894',
+            'path': '3205309\\2026-12-10\\5f009e788623ad4939485141d6e6c997fa871a2e.xsl',
+            'status': 'uptodate',
+            'url': 'https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2eoYDdsw0XIXxQiL%2fJcTTlEH5WK0WKrWTEHbgAv%2f%2bCRW'}],
+ 'is_extra_edition': False,
+ 'power': 'executive',
+ 'scraped_at': '2026-12-29T01:19:39.721190Z',
+ 'territory_id': '3205309'}
+2026-12-28 22:19:40 [scrapy.core.engine] DEBUG: Crawled (200) <POST https://diariooficial.vitoria.es.gov.br/> (referer: https://diariooficial.vitoria.es.gov.br/)
+2026-12-28 22:19:48 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2eoYDdsw0XIXt8y3upeAhA4zlpFmKJXP%2bm0OK4F%2f6ngh> (referer: None)
+2026-12-28 22:19:48 [scrapy.pipelines.files] DEBUG: File (downloaded): Downloaded file from <GET https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2eoYDdsw0XIXt8y3upeAhA4zlpFmKJXP%2bm0OK4F%2f6ngh> referred in <None>
+2026-12-28 22:19:48 [scrapy.core.scraper] DEBUG: Scraped from <200 https://diariooficial.vitoria.es.gov.br/>
+
+{'date': '2026-12-03',
+ 'edition_number': '',
+ 'file_urls': ['https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2eoYDdsw0XIXt8y3upeAhA4zlpFmKJXP%2bm0OK4F%2f6ngh'],
+ 'files': [{'checksum': 'b7045e186dd85bda8bb9fe2417857b2c',
+            'path': '3205309\\2026-12-03\\1b7b414eeb50ff155319d3a8f65d975b29c16b95.xsl',
+            'status': 'downloaded',
+            'url': 'https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2eoYDdsw0XIXt8y3upeAhA4zlpFmKJXP%2bm0OK4F%2f6ngh'}],
+ 'is_extra_edition': False,
+ 'power': 'executive',
+ 'scraped_at': '2026-12-29T01:19:40.600455Z',
+ 'territory_id': '3205309'}
+2026-12-28 22:19:50 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2eoYDdsw0XIXBOyjT8%2fOShzZw5lZmI%2fxT2iJDhXPZx%2bE> (referer: None)
+2026-12-28 22:19:50 [scrapy.pipelines.files] DEBUG: File (downloaded): Downloaded file from <GET https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2eoYDdsw0XIXBOyjT8%2fOShzZw5lZmI%2fxT2iJDhXPZx%2bE> referred in <None>
+2026-12-28 22:19:50 [scrapy.core.scraper] DEBUG: Scraped from <200 https://diariooficial.vitoria.es.gov.br/>
+
+{'date': '2026-12-07',
+ 'edition_number': '',
+ 'file_urls': ['https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2eoYDdsw0XIXBOyjT8%2fOShzZw5lZmI%2fxT2iJDhXPZx%2bE'],
+ 'files': [{'checksum': '5b2605e50da028e912414a0003be6140',
+            'path': '3205309\\2026-12-07\\22d1145829900229cec653b4882e81eb6b86dde8.xsl',
+            'status': 'downloaded',
+            'url': 'https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2eoYDdsw0XIXBOyjT8%2fOShzZw5lZmI%2fxT2iJDhXPZx%2bE'}],
+ 'is_extra_edition': False,
+ 'power': 'executive',
+ 'scraped_at': '2026-12-29T01:19:40.599840Z',
+ 'territory_id': '3205309'}
+2026-12-28 22:19:51 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2eoYDdsw0XIXEkNSVgsl613mzwoGOTjaoVLTmVoEOeU8> (referer: None)
+2026-12-28 22:19:51 [scrapy.pipelines.files] DEBUG: File (downloaded): Downloaded file from <GET https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2eoYDdsw0XIXEkNSVgsl613mzwoGOTjaoVLTmVoEOeU8> referred in <None>
+2026-12-28 22:19:51 [scrapy.core.scraper] DEBUG: Scraped from <200 https://diariooficial.vitoria.es.gov.br/>
+
+{'date': '2026-12-02',
+ 'edition_number': '',
+ 'file_urls': ['https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2eoYDdsw0XIXEkNSVgsl613mzwoGOTjaoVLTmVoEOeU8'],
+ 'files': [{'checksum': 'c05464e5dea15bf1ee5ece92a4388cf3',
+            'path': '3205309\\2026-12-02\\84a7505d9958a40f1cd6507b865f1fb85f1f7a30.xsl',
+            'status': 'downloaded',
+            'url': 'https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2eoYDdsw0XIXEkNSVgsl613mzwoGOTjaoVLTmVoEOeU8'}],
+ 'is_extra_edition': False,
+ 'power': 'executive',
+ 'scraped_at': '2026-12-29T01:19:40.600724Z',
+ 'territory_id': '3205309'}
+2026-12-28 22:19:51 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2eoYDdsw0XIXhHZ7aWNYrK%2fc1BjsAotFg3pQSVB%2fkRmB> (referer: None)
+2026-12-28 22:19:51 [scrapy.pipelines.files] DEBUG: File (downloaded): Downloaded file from <GET https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2eoYDdsw0XIXhHZ7aWNYrK%2fc1BjsAotFg3pQSVB%2fkRmB> referred in <None>
+2026-12-28 22:19:52 [scrapy.core.scraper] DEBUG: Scraped from <200 https://diariooficial.vitoria.es.gov.br/>
+
+{'date': '2026-12-09',
+ 'edition_number': '',
+ 'file_urls': ['https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2eoYDdsw0XIXhHZ7aWNYrK%2fc1BjsAotFg3pQSVB%2fkRmB'],
+ 'files': [{'checksum': 'e7bfa95c1151cf7dabf1b8b1f4b87042',
+            'path': '3205309\\2026-12-09\\46ced5bc74d8e8db4f4e8b2cd82ac6f93467426f.xsl',
+            'status': 'downloaded',
+            'url': 'https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2eoYDdsw0XIXhHZ7aWNYrK%2fc1BjsAotFg3pQSVB%2fkRmB'}],
+ 'is_extra_edition': False,
+ 'power': 'executive',
+ 'scraped_at': '2026-12-29T01:19:40.599035Z',
+ 'territory_id': '3205309'}
+2026-12-28 22:19:52 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2eoYDdsw0XIXjN7mLjqcZAzrbdUgiev%2bGOLqP0ALwrQF> (referer: None)
+2026-12-28 22:19:52 [scrapy.pipelines.files] DEBUG: File (downloaded): Downloaded file from <GET https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2eoYDdsw0XIXjN7mLjqcZAzrbdUgiev%2bGOLqP0ALwrQF> referred in <None>
+2026-12-28 22:19:52 [scrapy.core.scraper] DEBUG: Scraped from <200 https://diariooficial.vitoria.es.gov.br/>
+
+{'date': '2026-12-08',
+ 'edition_number': '',
+ 'file_urls': ['https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2eoYDdsw0XIXjN7mLjqcZAzrbdUgiev%2bGOLqP0ALwrQF'],
+ 'files': [{'checksum': 'f1a2127905f2a87df97894d2d8f3d525',
+            'path': '3205309\\2026-12-08\\b7463fbfdb8b9d96d3cb3008d59bcd85e5828331.xsl',
+            'status': 'downloaded',
+            'url': 'https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2eoYDdsw0XIXjN7mLjqcZAzrbdUgiev%2bGOLqP0ALwrQF'}],
+ 'is_extra_edition': False,
+ 'power': 'executive',
+ 'scraped_at': '2026-12-29T01:19:40.599485Z',
+ 'territory_id': '3205309'}
+2026-12-28 22:19:58 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2eoYDdsw0XIXPyBaiBaSlfpRln7UvPc6gmpLq8KLTV3r> (referer: None)
+2026-12-28 22:19:58 [scrapy.pipelines.files] DEBUG: File (downloaded): Downloaded file from <GET https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2eoYDdsw0XIXPyBaiBaSlfpRln7UvPc6gmpLq8KLTV3r> referred in <None>
+2026-12-28 22:19:58 [scrapy.core.scraper] DEBUG: Scraped from <200 https://diariooficial.vitoria.es.gov.br/>
+
+{'date': '2026-12-04',
+ 'edition_number': '',
+ 'file_urls': ['https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2eoYDdsw0XIXPyBaiBaSlfpRln7UvPc6gmpLq8KLTV3r'],
+ 'files': [{'checksum': 'd1c11fabb8cb84fadee8bad9a9b71ee6',
+            'path': '3205309\\2026-12-04\\266901b48950e7f22225499ebe5a940ab6f4a00e.xsl',
+            'status': 'downloaded',
+            'url': 'https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2eoYDdsw0XIXPyBaiBaSlfpRln7UvPc6gmpLq8KLTV3r'}],
+ 'is_extra_edition': False,
+ 'power': 'executive',
+ 'scraped_at': '2026-12-29T01:19:40.600156Z',
+ 'territory_id': '3205309'}
+2026-12-28 22:19:59 [scrapy.core.engine] DEBUG: Crawled (200) <GET https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2eoYDdsw0XIX5kb%2bAckExNohKra0m1b4zMaXcWxHt3BV> (referer: None)
+2026-12-28 22:19:59 [scrapy.pipelines.files] DEBUG: File (downloaded): Downloaded file from <GET https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2eoYDdsw0XIX5kb%2bAckExNohKra0m1b4zMaXcWxHt3BV> referred in <None>
+2026-12-28 22:19:59 [scrapy.core.scraper] DEBUG: Scraped from <200 https://diariooficial.vitoria.es.gov.br/>
+
+{'date': '2026-12-01',
+ 'edition_number': '',
+ 'file_urls': ['https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2eoYDdsw0XIX5kb%2bAckExNohKra0m1b4zMaXcWxHt3BV'],
+ 'files': [{'checksum': '507f8965a366bcb7462874c4ef5ff124',
+            'path': '3205309\\2026-12-01\\54c5622ce63dae4a947fd05ec31084a8ab81d072.xsl',
+            'status': 'downloaded',
+            'url': 'https://diariooficial.vitoria.es.gov.br/ExibirArquivo.aspx?qs=nnmrXIDe5L4hR81FZwDXlD95Q%2fWHOCtXgeCw%2fnRIrFMxQA7S5mwuf0RM3mOCPGtiwqKwtsQd8WTWmli6Dukj2eoYDdsw0XIX5kb%2bAckExNohKra0m1b4zMaXcWxHt3BV'}],
+ 'is_extra_edition': False,
+ 'power': 'executive',
+ 'scraped_at': '2026-12-29T01:19:40.600975Z',
+ 'territory_id': '3205309'}
+2026-12-28 22:19:59 [scrapy.core.engine] INFO: Closing spider (finished)
+2026-12-28 22:19:59 [es_vitoria] INFO: [Spidermon] ------------------------------ MONITORS ------------------------------
+2026-12-28 22:19:59 [es_vitoria] INFO: [Spidermon] Comparison Between Executions/Days without gazettes... SKIPPED (QUERIDODIARIO_API_URL is not set. Monitor disabled.)
+2026-12-28 22:19:59 [es_vitoria] INFO: [Spidermon] Requests/Items Ratio/Ratio of requests over items scraped count... OK
+2026-12-28 22:19:59 [es_vitoria] INFO: [Spidermon] Error Count Monitor/test_stat_monitor... SKIPPED (Unable to find 'log_count/ERROR' in job stats.)
+2026-12-28 22:19:59 [es_vitoria] INFO: [Spidermon] Finish Reason Monitor/Should have the expected finished reason(s)... OK
+2026-12-28 22:19:59 [es_vitoria] INFO: [Spidermon] Item Validation Monitor/test_stat_monitor... SKIPPED (Unable to find 'spidermon/validation/fields/errors' in job stats.)
+2026-12-28 22:19:59 [es_vitoria] INFO: [Spidermon] ----------------------------------------------------------------------
+2026-12-28 22:19:59 [es_vitoria] INFO: [Spidermon] 5 monitors in 0.002s
+2026-12-28 22:19:59 [es_vitoria] INFO: [Spidermon] OK (skipped=3)
+2026-12-28 22:19:59 [es_vitoria] INFO: [Spidermon] -------------------------- FINISHED ACTIONS --------------------------
+2026-12-28 22:19:59 [es_vitoria] INFO: [Spidermon] ----------------------------------------------------------------------
+2026-12-28 22:19:59 [es_vitoria] INFO: [Spidermon] 0 actions in 0.000s
+2026-12-28 22:19:59 [es_vitoria] INFO: [Spidermon] OK
+2026-12-28 22:19:59 [es_vitoria] INFO: [Spidermon] --------------------------- PASSED ACTIONS ---------------------------
+2026-12-28 22:19:59 [es_vitoria] INFO: [Spidermon] ----------------------------------------------------------------------
+2026-12-28 22:19:59 [es_vitoria] INFO: [Spidermon] 0 actions in 0.000s
+2026-12-28 22:19:59 [es_vitoria] INFO: [Spidermon] OK
+2026-12-28 22:19:59 [es_vitoria] INFO: [Spidermon] --------------------------- FAILED ACTIONS ---------------------------
+2026-12-28 22:19:59 [es_vitoria] INFO: [Spidermon] ----------------------------------------------------------------------
+2026-12-28 22:19:59 [es_vitoria] INFO: [Spidermon] 1 action in 0.000s
+2026-12-28 22:19:59 [es_vitoria] INFO: [Spidermon] OK (skipped=1)
+2026-12-28 22:19:59 [scrapy.extensions.feedexport] INFO: Stored csv feed (18 items) in: <local>/qd/es_vitoria-2026-12-01-intervalo.csv
+2026-12-28 22:19:59 [scrapy.statscollectors] INFO: Dumping Scrapy stats:
+{'downloader/request_bytes': 28629,
+ 'downloader/request_count': 11,
+ 'downloader/request_method_count/GET': 8,
+ 'downloader/request_method_count/POST': 3,
+ 'downloader/response_bytes': 49382829,
+ 'downloader/response_count': 11,
+ 'downloader/response_status_count/200': 11,
+ 'elapsed_time_seconds': 21.007871,
+ 'feedexport/success_count/FileFeedStorage': 1,
+ 'file_count': 18,
+ 'file_status_count/downloaded': 7,
+ 'file_status_count/uptodate': 11,
+ 'finish_reason': 'finished',
+ 'finish_time': datetime.datetime(2026, 12, 29, 1, 19, 59, 793521, tzinfo=datetime.timezone.utc),
+ 'item_scraped_count': 18,
+ 'items_per_minute': 51.42857142857143,
+ 'log_count/DEBUG': 47,
+ 'log_count/INFO': 4,
+ 'request_depth_max': 3,
+ 'response_received_count': 11,
+ 'responses_per_minute': 31.42857142857143,
+ 'scheduler/dequeued': 4,
+ 'scheduler/dequeued/memory': 4,
+ 'scheduler/enqueued': 4,
+ 'scheduler/enqueued/memory': 4,
+ 'spidermon/validation/fields': 144,
+ 'spidermon/validation/items': 18,
+ 'spidermon/validation/validators': 1,
+ 'spidermon/validation/validators/item/jsonschema': True,
+ 'start_time': datetime.datetime(2026, 12, 29, 1, 19, 38, 785650, tzinfo=datetime.timezone.utc)}
+2026-12-28 22:19:59 [scrapy.core.engine] INFO: Spider closed (finished)
